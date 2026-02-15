@@ -25,7 +25,9 @@ import { CategoryModule } from './category/category.module';
     JwtModule.registerAsync({
       imports: [ConfigModule],
       useFactory: async (config) => ({
-        secret: config.get('JWT_SECRET'),
+        // 
+        secret: 'super_secret_key_123',
+        
       }),
       global: true,
       inject: [ConfigService],
