@@ -21,8 +21,8 @@ jobs:
 
       - name: Build and push Docker image
         run: |
-          docker build --platform linux/amd64 -t haupham2311/volunteer-be:latest .
-          docker push haupham2311/volunteer-be:latest
+          docker build --platform linux/amd64 -t haupham2311/be-core-web-cms:latest .
+          docker push haupham2311/be-core-web-cms:latest
 
       - name: Deploy to VPS
         uses: appleboy/ssh-action@v1.0.0
@@ -31,7 +31,7 @@ jobs:
           username: root
           password: ${{ secrets.VPS_PASSWORD }}
           script: |
-            docker pull haupham2311/volunteer-be:latest
-            docker stop volunteer-be || true
-            docker rm volunteer-be || true
-            docker run -d --name volunteer-be -p 3006:3000 haupham2311/volunteer-be:latest
+            docker pull haupham2311/be-core-web-cms:latest
+            docker stop be-core-web-cms || true
+            docker rm be-core-web-cms || true
+            docker run -d --name be-core-web-cms -p 3066:3000 haupham2311/be-core-web-cms:latest
