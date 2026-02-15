@@ -34,4 +34,4 @@ jobs:
             docker pull haupham2311/be-core-web-cms:latest
             docker stop be-core-web-cms || true
             docker rm be-core-web-cms || true
-            docker run -d --name volunteer-fe -p 5005:3000 haupham2311/be-core-web-cms:latest
+            docker run -d --name be-core-web-cms -p 3066:3000 haupham2311/be-core-web-cms:latest
